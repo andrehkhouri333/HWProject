@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>APEX Robot Control</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                #0b1120;
+
+            color:
+                #ffffff;
+
+            min-height:
+                100vh;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+           ===================================================== */
+
+        header {
+
+            background:
+                #111827;
+
+            border-bottom:
+                1px solid #263244;
+
+            padding:
+                18px 30px;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+        }
+
+
+        .title {
+
+            font-size:
+                25px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .subtitle {
+
+            color:
+                #8b98ad;
+
+            font-size:
+                13px;
+
+            margin-top:
+                4px;
+
+        }
+
+
+        .status-area {
+
+            display:
+                flex;
+
+            gap:
+                10px;
+
+        }
+
+
+        .status {
+
+            padding:
+                9px 14px;
+
+            border-radius:
+                20px;
+
+            background:
+                #263244;
+
+            font-size:
+                13px;
+
+        }
+
+
+        .online {
+
+            color:
+                #22c55e;
+
+        }
+
+
+        .offline {
+
+            color:
+                #ef4444;
+
+        }
+
+
+        /* =====================================================
+           MAIN
+           ===================================================== */
+
+        main {
+
+            max-width:
+                1400px;
+
+            margin:
+                auto;
+
+            padding:
+                25px;
+
+        }
+
+
+        .layout {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                20px;
+
+        }
+
+
+        .card {
+
+            background:
+                #111827;
+
+            border:
+                1px solid #263244;
+
+            border-radius:
+                16px;
+
+            padding:
+                22px;
+
+        }
+
+
+        .card h2 {
+
+            margin-bottom:
+                20px;
+
+            font-size:
+                20px;
+
+        }
+
+
+        /* =====================================================
+           MOVEMENT
+           ===================================================== */
+
+        .movement {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            align-items:
+                center;
+
+        }
+
+
+        .movement-row {
+
+            display:
+                flex;
+
+            gap:
+                10px;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .move-btn {
+
+            width:
+                95px;
+
+            height:
+                75px;
+
+            border:
+                none;
+
+            border-radius:
+                14px;
+
+            background:
+                #263244;
+
+            color:
+                white;
+
+            font-size:
+                32px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+            user-select:
+                none;
+
+            touch-action:
+                none;
+
+            transition:
+                0.1s;
+
+        }
+
+
+        .move-btn:hover {
+
+            background:
+                #334155;
+
+        }
+
+
+        .move-btn:active {
+
+            background:
+                #2563eb;
+
+            transform:
+                scale(0.95);
+
+        }
+
+
+        .center-btn {
+
+            background:
+                #374151;
+
+        }
+
+
+        .emergency {
+
+            margin-top:
+                20px;
+
+            width:
+                305px;
+
+            height:
+                60px;
+
+            border:
+                none;
+
+            border-radius:
+                12px;
+
+            background:
+                #dc2626;
+
+            color:
+                white;
+
+            font-size:
+                17px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .emergency:hover {
+
+            background:
+                #ef4444;
+
+        }
+
+
+        /* =====================================================
+           COMPONENTS
+           ===================================================== */
+
+        .component {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            background:
+                #182235;
+
+            padding:
+                13px;
+
+            margin-bottom:
+                10px;
+
+            border-radius:
+                10px;
+
+        }
+
+
+        .component-name {
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .component-status {
+
+            font-size:
+                12px;
+
+            color:
+                #8b98ad;
+
+            margin-top:
+                3px;
+
+        }
+
+
+        .buttons {
+
+            display:
+                flex;
+
+            gap:
+                7px;
+
+        }
+
+
+        .btn {
+
+            border:
+                none;
+
+            border-radius:
+                8px;
+
+            padding:
+                9px 16px;
+
+            color:
+                white;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .on {
+
+            background:
+                #16a34a;
+
+        }
+
+
+        .on:hover {
+
+            background:
+                #22c55e;
+
+        }
+
+
+        .off {
+
+            background:
+                #374151;
+
+        }
+
+
+        .off:hover {
+
+            background:
+                #4b5563;
+
+        }
+
+
+        /* =====================================================
+           ARM
+           ===================================================== */
+
+        .arm-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
+
+            gap:
+                8px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .arm-btn {
+
+            height:
+                52px;
+
+            border:
+                none;
+
+            border-radius:
+                9px;
+
+            background:
+                #2563eb;
+
+            color:
+                white;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .arm-btn:hover {
+
+            background:
+                #3b82f6;
+
+        }
+
+
+        .arm-stop {
+
+            background:
+                #374151;
+
+        }
+
+
+        /* =====================================================
+           SERVO
+           ===================================================== */
+
+        .servo-box {
+
+            background:
+                #182235;
+
+            border-radius:
+                10px;
+
+            padding:
+                18px;
+
+            margin-top:
+                15px;
+
+        }
+
+
+        .servo-header {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .servo-value {
+
+            color:
+                #60a5fa;
+
+            font-size:
+                22px;
+
+            font-weight:
+                bold;
+
+        }
+
+
+        #servo {
+
+            width:
+                100%;
+
+        }
+
+
+        .servo-presets {
+
+            display:
+                flex;
+
+            gap:
+                8px;
+
+            margin-top:
+                12px;
+
+        }
+
+
+        .servo-preset {
+
+            flex:
+                1;
+
+            border:
+                none;
+
+            border-radius:
+                8px;
+
+            padding:
+                9px;
+
+            background:
+                #374151;
+
+            color:
+                white;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .servo-preset:hover {
+
+            background:
+                #4b5563;
+
+        }
+
+
+        /* =====================================================
+           STATUS
+           ===================================================== */
+
+        .state-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                10px;
+
+        }
+
+
+        .state {
+
+            background:
+                #182235;
+
+            padding:
+                14px;
+
+            border-radius:
+                10px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .state-label {
+
+            color:
+                #8b98ad;
+
+            font-size:
+                11px;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        .state-value {
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .state-on {
+
+            color:
+                #22c55e;
+
+        }
+
+
+        .state-off {
+
+            color:
+                #ef4444;
+
+        }
+
+
+        /* =====================================================
+           NOTIFICATION
+           ===================================================== */
+
+        #notification {
+
+            position:
+                fixed;
+
+            bottom:
+                25px;
+
+            right:
+                25px;
+
+            background:
+                #1f2937;
+
+            border:
+                1px solid #374151;
+
+            padding:
+                14px 20px;
+
+            border-radius:
+                10px;
+
+            display:
+                none;
+
+            z-index:
+                999;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .layout {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            header {
+
+                flex-direction:
+                    column;
+
+                gap:
+                    12px;
+
+                align-items:
+                    flex-start;
+
+            }
+
+
+            main {
+
+                padding:
+                    12px;
+
+            }
+
+
+            .move-btn {
+
+                width:
+                    75px;
+
+                height:
+                    65px;
+
+            }
+
+
+            .emergency {
+
+                width:
+                    235px;
+
+            }
+
+
+            .component {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+
+                gap:
+                    10px;
+
+            }
+
+
+            .buttons {
+
+                width:
+                    100%;
+
+            }
+
+
+            .buttons .btn {
+
+                flex:
+                    1;
+
+            }
+
+
+            .state-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header>
+
+    <div>
+
+        <div class="title">
+            🤖 APEX Robot Control
+        </div>
+
+        <div class="subtitle">
+            Raspberry Pi 5 → Arduino Mega
+        </div>
+
+    </div>
+
+
+    <div class="status-area">
+
+        <div
+            id="apiStatus"
+            class="status">
+
+            API: CHECKING...
+
+        </div>
+
+
+        <div
+            id="arduinoStatus"
+            class="status">
+
+            ARDUINO: CHECKING...
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+     ========================================================= -->
+
+<main>
+
+
+<div class="layout">
+
+
+<!-- =========================================================
+     MOVEMENT
+     ========================================================= -->
+
+<div class="card">
+
+    <h2>
+        🕹️ Robot Movement
+    </h2>
+
+
+    <div class="movement">
+
+
+        <!-- FORWARD -->
+
+        <div class="movement-row">
+
+            <button
+                class="move-btn"
+                id="forward">
+
+                ▲
+
+            </button>
+
+        </div>
+
+
+        <!-- LEFT / STOP / RIGHT -->
+
+        <div class="movement-row">
+
+            <button
+                class="move-btn"
+                id="left">
+
+                ◀
+
+            </button>
+
+
+            <button
+                class="move-btn center-btn"
+                onclick="motorStop()">
+
+                ■
+
+            </button>
+
+
+            <button
+                class="move-btn"
+                id="right">
+
+                ▶
+
+            </button>
+
+        </div>
+
+
+        <!-- BACKWARD -->
+
+        <div class="movement-row">
+
+            <button
+                class="move-btn"
+                id="backward">
+
+                ▼
+
+            </button>
+
+        </div>
+
+
+        <!-- EMERGENCY -->
+
+        <button
+            class="emergency"
+            onclick="stopAll()">
+
+            🛑 EMERGENCY STOP
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PUMPS
+     ========================================================= -->
+
+<div class="card">
+
+    <h2>
+        💧 Pumps & Mixer
+    </h2>
+
+
+    <!-- WATER -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Water Pump
+            </div>
+
+            <div
+                id="waterText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="pump('water', true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="pump('water', false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CYAN -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Cyan Pump
+            </div>
+
+            <div
+                id="cyanText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="pump('cyan', true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="pump('cyan', false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAGENTA -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Magenta Pump
+            </div>
+
+            <div
+                id="magentaText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="pump('magenta', true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="pump('magenta', false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- YELLOW -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Yellow Pump
+            </div>
+
+            <div
+                id="yellowText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="pump('yellow', true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="pump('yellow', false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MIXER -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Mixer
+            </div>
+
+            <div
+                id="mixerText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="mixer(true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="mixer(false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ARM
+     ========================================================= -->
+
+<div class="card">
+
+    <h2>
+        🦾 Robotic Arm
+    </h2>
+
+
+    <div class="arm-grid">
+
+
+        <button
+            class="arm-btn"
+            onclick="armUp()">
+
+            ▲ UP
+
+        </button>
+
+
+        <button
+            class="arm-btn arm-stop"
+            onclick="armStop()">
+
+            ■ STOP
+
+        </button>
+
+
+        <button
+            class="arm-btn"
+            onclick="armDown()">
+
+            ▼ DOWN
+
+        </button>
+
+    </div>
+
+
+    <!-- ARM PUMP -->
+
+    <div class="component">
+
+        <div>
+
+            <div class="component-name">
+                Arm Paint Pump
+            </div>
+
+            <div
+                id="armPumpText"
+                class="component-status">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                class="btn on"
+                onclick="armPump(true)">
+
+                ON
+
+            </button>
+
+            <button
+                class="btn off"
+                onclick="armPump(false)">
+
+                OFF
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVO -->
+
+    <div class="servo-box">
+
+        <div class="servo-header">
+
+            <span>
+                Servo Position
+            </span>
+
+            <span
+                id="servoValue"
+                class="servo-value">
+
+                180°
+
+            </span>
+
+        </div>
+
+
+        <input
+            type="range"
+            id="servo"
+            min="0"
+            max="180"
+            step="1"
+            value="180"
+        >
+
+
+        <!-- Because the current Arduino supports
+             only 0, 45, 90 and 180 -->
+
+        <div class="servo-presets">
+
+            <button
+                class="servo-preset"
+                onclick="setServo(0)">
+
+                0°
+
+            </button>
+
+
+            <button
+                class="servo-preset"
+                onclick="setServo(45)">
+
+                45°
+
+            </button>
+
+
+            <button
+                class="servo-preset"
+                onclick="setServo(90)">
+
+                90°
+
+            </button>
+
+
+            <button
+                class="servo-preset"
+                onclick="setServo(180)">
+
+                180°
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     STATUS
+     ========================================================= -->
+
+<div class="card">
+
+    <h2>
+        📊 Robot Status
+    </h2>
+
+
+    <div class="state-grid">
+
+
+        <div class="state">
+
+            <div class="state-label">
+                MOTOR
+            </div>
+
+            <div
+                id="motorState"
+                class="state-value">
+
+                STOP
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                ARM
+            </div>
+
+            <div
+                id="armState"
+                class="state-value">
+
+                STOP
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                WATER
+            </div>
+
+            <div
+                id="waterState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                CYAN
+            </div>
+
+            <div
+                id="cyanState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                MAGENTA
+            </div>
+
+            <div
+                id="magentaState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                YELLOW
+            </div>
+
+            <div
+                id="yellowState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                MIXER
+            </div>
+
+            <div
+                id="mixerState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                ARM PUMP
+            </div>
+
+            <div
+                id="armPumpState"
+                class="state-value state-off">
+
+                OFF
+
+            </div>
+
+        </div>
+
+
+        <div class="state">
+
+            <div class="state-label">
+                SERVO
+            </div>
+
+            <div
+                id="servoState"
+                class="state-value">
+
+                180°
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</main>
+
+
+<div id="notification"></div>
+
+
+<script>
+
+
+// ============================================================
+// RASPBERRY PI API
+// ============================================================
+
+const API =
+    "http://172.23.255.131:8000";
+
+
+// ============================================================
+// NOTIFICATION
+// ============================================================
+
+function notify(
+    message,
+    success = true
+) {
+
+    const box =
+        document.getElementById(
+            "notification"
+        );
+
+
+    box.innerText =
+        message;
+
+
+    box.style.display =
+        "block";
+
+
+    box.style.borderColor =
+        success
+            ? "#22c55e"
+            : "#ef4444";
+
+
+    setTimeout(
+        function() {
+
+            box.style.display =
+                "none";
+
+        },
+        2000
+    );
+
+}
+
+
+// ============================================================
+// POST REQUEST
+// ============================================================
+
+async function post(
+    endpoint,
+    body = null
+) {
+
+    const options = {
+
+        method:
+            "POST",
+
+        headers: {
+
+            "Accept":
+                "application/json"
+
+        }
+
+    };
+
+
+    // Only add Content-Type when
+    // we actually have JSON data.
+
+    if (body !== null) {
+
+        options.headers[
+            "Content-Type"
+        ] =
+            "application/json";
+
+
+        options.body =
+            JSON.stringify(body);
+
+    }
+
+
+    const response =
+        await fetch(
+            API + endpoint,
+            options
+        );
+
+
+    if (!response.ok) {
+
+        let errorMessage =
+            "HTTP " +
+            response.status;
+
+
+        try {
+
+            const error =
+                await response.json();
+
+
+            if (error.detail) {
+
+                errorMessage =
+                    error.detail;
+
+            }
+
+        }
+
+        catch {
+
+        }
+
+
+        throw new Error(
+            errorMessage
+        );
+
+    }
+
+
+    return await response.json();
+
+}
+
+
+// ============================================================
+// MOTOR
+// ============================================================
+
+async function motor(
+    direction
+) {
+
+    try {
+
+        await post(
+            "/api/robot/motor/" +
+            direction
+        );
+
+
+        setMotorState(
+            direction.toUpperCase()
+        );
+
+
+        notify(
+            "Motor: " +
+            direction.toUpperCase()
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "Motor error: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+async function motorStop() {
+
+    try {
+
+        await post(
+            "/api/robot/motor/stop"
+        );
+
+
+        setMotorState(
+            "STOP"
+        );
+
+
+    }
+
+    catch (error) {
+
+        notify(
+            "Motor error: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// MOTOR BUTTONS
+// ============================================================
+
+function setupMovementButton(
+    id,
+    direction
+) {
+
+    const button =
+        document.getElementById(
+            id
+        );
+
+
+    let active =
+        false;
+
+
+    button.addEventListener(
+        "pointerdown",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            if (active)
+                return;
+
+
+            active =
+                true;
+
+
+            await motor(
+                direction
+            );
+
+        }
+    );
+
+
+    button.addEventListener(
+        "pointerup",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            if (!active)
+                return;
+
+
+            active =
+                false;
+
+
+            await motorStop();
+
+        }
+    );
+
+
+    button.addEventListener(
+        "pointercancel",
+        async function() {
+
+            if (!active)
+                return;
+
+
+            active =
+                false;
+
+
+            await motorStop();
+
+        }
+    );
+
+
+    button.addEventListener(
+        "pointerleave",
+        async function() {
+
+            if (!active)
+                return;
+
+
+            active =
+                false;
+
+
+            await motorStop();
+
+        }
+    );
+
+}
+
+
+setupMovementButton(
+    "forward",
+    "forward"
+);
+
+
+setupMovementButton(
+    "backward",
+    "backward"
+);
+
+
+setupMovementButton(
+    "left",
+    "left"
+);
+
+
+setupMovementButton(
+    "right",
+    "right"
+);
+
+
+// ============================================================
+// MOTOR STATE
+// ============================================================
+
+function setMotorState(
+    state
+) {
+
+    document
+        .getElementById(
+            "motorState"
+        )
+        .innerText =
+            state;
+
+}
+
+
+// ============================================================
+// PUMPS
+// ============================================================
+
+async function pump(
+    name,
+    state
+) {
+
+    try {
+
+        const result =
+            await post(
+                "/api/robot/pump/" +
+                name,
+                {
+                    state:
+                        state
+                }
+            );
+
+
+        setBooleanState(
+            name + "State",
+            state
+        );
+
+
+        document
+            .getElementById(
+                name + "Text"
+            )
+            .innerText =
+                state
+                    ? "ON"
+                    : "OFF";
+
+
+        notify(
+            name.toUpperCase() +
+            ": " +
+            (state ? "ON" : "OFF")
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            name.toUpperCase() +
+            " ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// MIXER
+// ============================================================
+
+async function mixer(
+    state
+) {
+
+    try {
+
+        await post(
+            "/api/robot/mixer",
+            {
+                state:
+                    state
+            }
+        );
+
+
+        setBooleanState(
+            "mixerState",
+            state
+        );
+
+
+        document
+            .getElementById(
+                "mixerText"
+            )
+            .innerText =
+                state
+                    ? "ON"
+                    : "OFF";
+
+
+        notify(
+            "MIXER: " +
+            (state ? "ON" : "OFF")
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "MIXER ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// ARM
+// ============================================================
+
+async function armUp() {
+
+    try {
+
+        await post(
+            "/api/robot/arm/up"
+        );
+
+
+        document
+            .getElementById(
+                "armState"
+            )
+            .innerText =
+                "UP";
+
+
+        notify(
+            "ARM: UP"
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "ARM ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+async function armDown() {
+
+    try {
+
+        await post(
+            "/api/robot/arm/down"
+        );
+
+
+        document
+            .getElementById(
+                "armState"
+            )
+            .innerText =
+                "DOWN";
+
+
+        notify(
+            "ARM: DOWN"
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "ARM ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+async function armStop() {
+
+    try {
+
+        await post(
+            "/api/robot/arm/stop"
+        );
+
+
+        document
+            .getElementById(
+                "armState"
+            )
+            .innerText =
+                "STOP";
+
+
+        notify(
+            "ARM: STOP"
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "ARM ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// ARM PUMP
+// ============================================================
+
+async function armPump(
+    state
+) {
+
+    try {
+
+        await post(
+            "/api/robot/arm/pump",
+            {
+                state:
+                    state
+            }
+        );
+
+
+        setBooleanState(
+            "armPumpState",
+            state
+        );
+
+
+        document
+            .getElementById(
+                "armPumpText"
+            )
+            .innerText =
+                state
+                    ? "ON"
+                    : "OFF";
+
+
+        notify(
+            "ARM PUMP: " +
+            (state ? "ON" : "OFF")
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "ARM PUMP ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// SERVO
+// ============================================================
+
+const servo =
+    document.getElementById(
+        "servo"
+    );
+
+
+const servoValue =
+    document.getElementById(
+        "servoValue"
+    );
+
+
+servo.addEventListener(
+    "input",
+    function() {
+
+        servoValue.innerText =
+            this.value +
+            "°";
+
+    }
+);
+
+
+// Only send servo command when
+// user releases the slider.
+
+servo.addEventListener(
+    "change",
+    function() {
+
+        const angle =
+            Number(
+                this.value
+            );
+
+
+        setServo(
+            angle
+        );
+
+    }
+);
+
+
+// ============================================================
+// SET SERVO
+// ============================================================
+
+async function setServo(
+    angle
+) {
+
+    // Your current Arduino code
+    // supports only:
+    //
+    // 0
+    // 45
+    // 90
+    // 180
+
+    if (
+        angle !== 0 &&
+        angle !== 45 &&
+        angle !== 90 &&
+        angle !== 180
+    ) {
+
+        notify(
+            "Current Arduino supports only 0°, 45°, 90°, 180°",
+            false
+        );
+
+
+        // Return slider to nearest supported angle
+
+        let nearest =
+            0;
+
+
+        if (
+            Math.abs(angle - 45) <
+            Math.abs(angle - nearest)
+        ) {
+
+            nearest =
+                45;
+
+        }
+
+
+        if (
+            Math.abs(angle - 90) <
+            Math.abs(angle - nearest)
+        ) {
+
+            nearest =
+                90;
+
+        }
+
+
+        if (
+            Math.abs(angle - 180) <
+            Math.abs(angle - nearest)
+        ) {
+
+            nearest =
+                180;
+
+        }
+
+
+        servo.value =
+            nearest;
+
+
+        servoValue.innerText =
+            nearest +
+            "°";
+
+
+        return;
+
+    }
+
+
+    try {
+
+        await post(
+            "/api/robot/servo",
+            {
+                angle:
+                    angle
+            }
+        );
+
+
+        servo.value =
+            angle;
+
+
+        servoValue.innerText =
+            angle +
+            "°";
+
+
+        document
+            .getElementById(
+                "servoState"
+            )
+            .innerText =
+                angle +
+                "°";
+
+
+        notify(
+            "SERVO: " +
+            angle +
+            "°"
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "SERVO ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// STOP EVERYTHING
+// ============================================================
+
+async function stopAll() {
+
+    try {
+
+        await post(
+            "/api/robot/stop"
+        );
+
+
+        // Reset frontend state
+
+        setMotorState(
+            "STOP"
+        );
+
+
+        document
+            .getElementById(
+                "armState"
+            )
+            .innerText =
+                "STOP";
+
+
+        setBooleanState(
+            "waterState",
+            false
+        );
+
+
+        setBooleanState(
+            "cyanState",
+            false
+        );
+
+
+        setBooleanState(
+            "magentaState",
+            false
+        );
+
+
+        setBooleanState(
+            "yellowState",
+            false
+        );
+
+
+        setBooleanState(
+            "mixerState",
+            false
+        );
+
+
+        setBooleanState(
+            "armPumpState",
+            false
+        );
+
+
+        document
+            .getElementById(
+                "waterText"
+            )
+            .innerText =
+                "OFF";
+
+
+        document
+            .getElementById(
+                "cyanText"
+            )
+            .innerText =
+                "OFF";
+
+
+        document
+            .getElementById(
+                "magentaText"
+            )
+            .innerText =
+                "OFF";
+
+
+        document
+            .getElementById(
+                "yellowText"
+            )
+            .innerText =
+                "OFF";
+
+
+        document
+            .getElementById(
+                "mixerText"
+            )
+            .innerText =
+                "OFF";
+
+
+        document
+            .getElementById(
+                "armPumpText"
+            )
+            .innerText =
+                "OFF";
+
+
+        notify(
+            "🛑 EVERYTHING STOPPED"
+        );
+
+    }
+
+    catch (error) {
+
+        notify(
+            "STOP ERROR: " +
+            error.message,
+            false
+        );
+
+    }
+
+}
+
+
+// ============================================================
+// BOOLEAN STATE
+// ============================================================
+
+function setBooleanState(
+    id,
+    state
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    element.innerText =
+        state
+            ? "ON"
+            : "OFF";
+
+
+    element.classList.remove(
+        "state-on",
+        "state-off"
+    );
+
+
+    element.classList.add(
+        state
+            ? "state-on"
+            : "state-off"
+    );
+
+}
+
+
+// ============================================================
+// GET STATUS
+// ============================================================
+
+async function updateStatus() {
+
+    try {
+
+        const response =
+            await fetch(
+                API +
+                "/api/robot/status"
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "HTTP " +
+                response.status
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const robot =
+            data.robot;
+
+
+        // ================================================
+        // API
+        // ================================================
+
+        const apiStatus =
+            document.getElementById(
+                "apiStatus"
+            );
+
+
+        apiStatus.innerText =
+            "API: ONLINE";
+
+
+        apiStatus.className =
+            "status online";
+
+
+        // ================================================
+        // ARDUINO
+        // ================================================
+
+        const arduinoStatus =
+            document.getElementById(
+                "arduinoStatus"
+            );
+
+
+        if (
+            robot.connected === true
+        ) {
+
+            arduinoStatus.innerText =
+                "ARDUINO: ONLINE";
+
+
+            arduinoStatus.className =
+                "status online";
+
+        }
+
+        else {
+
+            arduinoStatus.innerText =
+                "ARDUINO: OFFLINE";
+
+
+            arduinoStatus.className =
+                "status offline";
+
+        }
+
+
+        // ================================================
+        // MOTOR
+        // ================================================
+
+        document
+            .getElementById(
+                "motorState"
+            )
+            .innerText =
+                robot.motor;
+
+
+        // ================================================
+        // ARM
+        // ================================================
+
+        document
+            .getElementById(
+                "armState"
+            )
+            .innerText =
+                robot.arm;
+
+
+        // ================================================
+        // PUMPS
+        // ================================================
+
+        setBooleanState(
+            "waterState",
+            robot.water
+        );
+
+
+        setBooleanState(
+            "cyanState",
+            robot.cyan
+        );
+
+
+        setBooleanState(
+            "magentaState",
+            robot.magenta
+        );
+
+
+        setBooleanState(
+            "yellowState",
+            robot.yellow
+        );
+
+
+        setBooleanState(
+            "mixerState",
+            robot.mixer
+        );
+
+
+        setBooleanState(
+            "armPumpState",
+            robot.arm_pump
+        );
+
+
+        // ================================================
+        // COMPONENT TEXT
+        // ================================================
+
+        document
+            .getElementById(
+                "waterText"
+            )
+            .innerText =
+                robot.water
+                    ? "ON"
+                    : "OFF";
+
+
+        document
+            .getElementById(
+                "cyanText"
+            )
+            .innerText =
+                robot.cyan
+                    ? "ON"
+                    : "OFF";
+
+
+        document
+            .getElementById(
+                "magentaText"
+            )
+            .innerText =
+                robot.magenta
+                    ? "ON"
+                    : "OFF";
+
+
+        document
+            .getElementById(
+                "yellowText"
+            )
+            .innerText =
+                robot.yellow
+                    ? "ON"
+                    : "OFF";
+
+
+        document
+            .getElementById(
+                "mixerText"
+            )
+            .innerText =
+                robot.mixer
+                    ? "ON"
+                    : "OFF";
+
+
+        document
+            .getElementById(
+                "armPumpText"
+            )
+            .innerText =
+                robot.arm_pump
+                    ? "ON"
+                    : "OFF";
+
+
+        // ================================================
+        // SERVO
+        // ================================================
+
+        document
+            .getElementById(
+                "servoState"
+            )
+            .innerText =
+                robot.servo +
+                "°";
+
+
+        servo.value =
+            robot.servo;
+
+
+        servoValue.innerText =
+            robot.servo +
+            "°";
+
+    }
+
+    catch (error) {
+
+        const apiStatus =
+            document.getElementById(
+                "apiStatus"
+            );
+
+
+        apiStatus.innerText =
+            "API: OFFLINE";
+
+
+        apiStatus.className =
+            "status offline";
+
+
+        const arduinoStatus =
+            document.getElementById(
+                "arduinoStatus"
+            );
+
+
+        arduinoStatus.innerText =
+            "ARDUINO: UNKNOWN";
+
+
+        arduinoStatus.className =
+            "status offline";
+
+    }
+
+}
+
+
+// ============================================================
+// KEYBOARD CONTROL
+// ============================================================
+
+let keyboardMoving =
+    false;
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.repeat)
+            return;
+
+
+        const key =
+            event.key.toLowerCase();
+
+
+        if (key === "w") {
+
+            keyboardMoving =
+                true;
+
+            motor(
+                "forward"
+            );
+
+        }
+
+
+        else if (key === "s") {
+
+            keyboardMoving =
+                true;
+
+            motor(
+                "backward"
+            );
+
+        }
+
+
+        else if (key === "a") {
+
+            keyboardMoving =
+                true;
+
+            motor(
+                "left"
+            );
+
+        }
+
+
+        else if (key === "d") {
+
+            keyboardMoving =
+                true;
+
+            motor(
+                "right"
+            );
+
+        }
+
+
+        else if (
+            event.code === "Space"
+        ) {
+
+            event.preventDefault();
+
+            stopAll();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keyup",
+    function(event) {
+
+        const key =
+            event.key.toLowerCase();
+
+
+        if (
+
+            key === "w" ||
+            key === "s" ||
+            key === "a" ||
+            key === "d"
+
+        ) {
+
+            if (keyboardMoving) {
+
+                keyboardMoving =
+                    false;
+
+                motorStop();
+
+            }
+
+        }
+
+    }
+);
+
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+
+updateStatus();
+
+
+setInterval(
+    updateStatus,
+    2000
+);
+
+
+</script>
+
+
+</body>
+
+</html>
